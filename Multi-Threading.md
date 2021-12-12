@@ -1,6 +1,6 @@
 With Electron, there are two processes to keep in mind. There is the main process, which can be seen in `background.ts`, and the render processes, which we control with the preload files.
 
-The renderer processes are located in the preload files. `preload.ts` is the main preload file with `workerPreload.ts` being used as a worker process to imitate multi threading. The renderer process in `preload.ts` requests a CPU intensive task from the worker process and listens from main for the response.
+The renderer processes are located in the preload files. `preload.ts` is the main preload file with `workerPreload.ts` being used as a worker process to imitate multi threading. The renderer process in `preload.ts` requests a CPU intensive task from the worker process and listens from main for the response. Without this pseudo multi threading approach, the application will become unresponsive because the main process will do all the heavy computations by itself.
 Ex:
 
 `preload.ts` - Any time `window.session.readPredictMatrix` is called, background.ts will receive the message
